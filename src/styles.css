@@ -1,0 +1,613 @@
+/* The page: the form is a notebook sheet, the document lies on the desk beside it.
+   The document's own styles (rc-* classes) live in src/tools/tools.print.ts. */
+
+:root {
+  --ink: #1c1a17;
+  --muted: #5a554b;
+  --page: #fffdf7;
+  --bg: #f4f0e6;
+  --rule: #cfc6b0;
+  --edge: #1c1a17;
+  --hard: rgb(28 26 23 / 85%);
+  --sticky: #ffe98a;
+  --link: #bc4800;
+  --redpen: #b91c1c;
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--body);
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--link);
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tool {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 16px 44px;
+  display: grid;
+  gap: 20px;
+}
+
+.thead {
+  display: grid;
+  gap: 8px;
+}
+
+.thead h1 {
+  font-size: clamp(1.9rem, 7vw, 3rem);
+}
+
+.lede {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.pickers label {
+  display: grid;
+  gap: 2px;
+  font: 600 0.8125rem/1.3 var(--body);
+  color: var(--muted);
+}
+
+.pickers select {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bench {
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+}
+
+.calcform {
+  display: grid;
+  min-width: 0;
+}
+
+/* The notebook sheet. */
+.sheet {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 18px 16px 20px;
+  background: var(--page);
+  border: 1.5px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--hard);
+}
+
+.sheet label {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.sheet label > span {
+  font: 600 0.8125rem/1.3 var(--body);
+  color: var(--muted);
+}
+
+.sheet input,
+.sheet select,
+.sheet textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.45rem 0;
+  font: 500 1.0625rem/1.4 var(--body);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid var(--rule);
+  border-radius: 0;
+}
+
+.sheet textarea {
+  display: block;
+  resize: none;
+  field-sizing: content;
+}
+
+.sheet select {
+  font-weight: 600;
+}
+
+.sheet input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--ink);
+}
+
+.sheet input[type='date'] {
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet ::placeholder {
+  color: #8a8472;
+  opacity: 1;
+}
+
+.cap {
+  margin: 0;
+  font: 500 0.8125rem/1.35 var(--body);
+  color: var(--muted);
+}
+
+.pick {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pick legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font: 700 1.05rem/1.3 var(--body);
+}
+
+.lnk {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: 600 0.95rem var(--body);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.lnk:disabled {
+  color: #8a8472;
+  cursor: default;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0 1.2rem;
+  border: 1.5px solid var(--edge);
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fffbe9;
+  font: 700 1rem var(--body);
+  cursor: pointer;
+}
+
+.btn:disabled {
+  background: #8a8472;
+  cursor: default;
+}
+
+.example-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--sticky);
+  border-radius: 4px;
+}
+
+.example-note .hand {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.example-note .lnk {
+  min-height: 44px;
+  color: #8a2f08;
+}
+
+/* Estimate | Invoice. */
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.pair {
+  display: inline-flex;
+  border: 1.5px solid var(--edge);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pair button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 600 0.95rem var(--body);
+  cursor: pointer;
+}
+
+.pair button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fffbe9;
+}
+
+.docrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+
+.doclogo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.doclogo-row img {
+  max-width: 140px;
+  max-height: 56px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.doclogo-row .lnk {
+  min-height: 44px;
+}
+
+.docerr {
+  margin: 0;
+  color: var(--redpen);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.doctotal {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  margin: 0;
+}
+
+.doctotal span {
+  font: 600 0.8125rem/1.3 var(--body);
+  color: var(--muted);
+}
+
+.doctotal b {
+  font: 800 1.35rem/1.2 var(--body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Line items. */
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 6px 4px;
+  padding: 10px 0 12px;
+  border-top: 1px dashed var(--rule);
+}
+
+.items .x {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font: 500 1.5rem/1 var(--body);
+  cursor: pointer;
+}
+
+.calc {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 64px) minmax(0, 110px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.amt {
+  padding-bottom: 0.5rem;
+  text-align: right;
+  font: 800 1rem/1.3 var(--body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.opts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: end;
+}
+
+.opts label:first-child {
+  flex: 1 1 140px;
+}
+
+.sheet .opts .chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.sheet .opts .chk span {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.mv {
+  display: flex;
+}
+
+.mv button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: 600 1.15rem/1 var(--body);
+  cursor: pointer;
+}
+
+.mv button:disabled {
+  color: #c3bba8;
+  cursor: default;
+}
+
+.addline {
+  justify-self: start;
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.docmeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.docmeta .lnk {
+  min-height: 44px;
+}
+
+/* "Start over" and a new sample ask before they delete a draft. */
+.ask {
+  max-width: min(26rem, calc(100vw - 32px));
+  padding: 20px;
+  background: var(--page);
+  color: var(--ink);
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+}
+
+.ask::backdrop {
+  background: rgb(28 26 23 / 45%);
+}
+
+.ask p {
+  margin: 0 0 14px;
+}
+
+.ask .lnk {
+  min-height: 44px;
+}
+
+/* The total that stays in view on a phone while the form scrolls. */
+.dock {
+  position: sticky;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  background: var(--page);
+  color: var(--ink);
+  border: 1.5px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--hard);
+  text-decoration: none;
+}
+
+.dock .dt {
+  display: grid;
+  line-height: 1.15;
+  margin-right: auto;
+}
+
+.dock small {
+  font: 600 0.8125rem var(--body);
+  color: var(--muted);
+}
+
+.dock b {
+  font: 800 1.45rem var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.dock-see {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* The document on the desk. */
+.out {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+
+.docbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.docbar h2 {
+  font-size: 1.3rem;
+}
+
+.docbar strong {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.docdesk {
+  display: grid;
+  justify-items: center;
+  padding: 26px 0 30px;
+  border-block: 1px solid var(--rule);
+}
+
+.docdesk .tool-print-root {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+}
+
+.docdesk .rc-doc {
+  background: #fffdf7;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 22px 18px 20px;
+  box-shadow: 5px 5px 0 rgb(28 26 23 / 22%);
+  transform: rotate(-0.7deg);
+}
+
+/* The line items fit the paper on a phone: tighter cells, numbers on 1 line. */
+.docdesk .rc-table th,
+.docdesk .rc-table td {
+  padding: 5px 4px;
+}
+
+.docdesk .rc-table .rc-right {
+  white-space: nowrap;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.fine {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .tool {
+    padding-inline: 28px;
+  }
+
+  .bench {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .sheet {
+    padding: 24px 26px;
+  }
+
+  .dock {
+    display: none;
+  }
+
+  .docout {
+    position: sticky;
+    top: 16px;
+  }
+
+  .docdesk {
+    padding: 30px 28px 34px;
+  }
+
+  .docdesk .rc-doc {
+    padding: 28px 26px 24px;
+  }
+}

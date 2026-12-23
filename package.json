@@ -1,0 +1,42 @@
+{
+  "name": "estimate-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free estimate and invoice maker for trade businesses. Vue 3, runs in the browser, no server.",
+  "license": "MIT",
+  "homepage": "https://toolberry.net/en/tools/estimate-generator/",
+  "keywords": [
+    "estimate",
+    "invoice",
+    "quote",
+    "contractor",
+    "trades",
+    "field-service",
+    "offline",
+    "local-first",
+    "vue"
+  ],
+  "type": "module",
+  "packageManager": "pnpm@10.27.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "intl-messageformat": "10.7.18",
+    "vue": "3.5.47",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "4.1.12",
+    "vue-tsc": "3.4.4"
+  }
+}
