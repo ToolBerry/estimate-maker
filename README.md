@@ -12,6 +12,8 @@ A free estimate and invoice maker for trade businesses: plumbers, electricians, 
 cleaners, landscapers, handymen and other service pros. Fill in the job, see the document next to
 the form, and print it or save it as a PDF from the browser.
 
+![The form on the left and the finished estimate on the right](docs/screenshot.png)
+
 It comes from the maker that runs on toolberry.net:
 
 - Estimate generator: https://toolberry.net/en/tools/estimate-generator/
